@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Obsidianで開く</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 36rem; margin: 3rem auto; padding: 0 16px; line-height: 1.7; }
+  a.btn { display: inline-block; padding: .6rem 1.2rem; border-radius: 8px; background: #7c3aed; color: #fff; text-decoration: none; font-weight: 600; }
+  code { word-break: break-all; font-size: .9em; }
+  .muted { opacity: .7; font-size: .9em; }
+</style>
+</head>
+<body>
+<p id="msg">Obsidianを開いています…</p>
+<p><a id="open" class="btn" href="#">Obsidianで開く</a></p>
+<p class="muted">ファイル: <code id="path"></code></p>
+<p class="muted">開かないときは上のボタンを押してください。このページはURLの「#」より後ろだけを使い、どこにも送りません。</p>
+<script>
+// 使い方: https://<this page>/#<VaultからのパスをURLエンコードしたもの>
+// Vaultの名前は ?vault=<名前> で変えられる(既定は vault)
+(function () {
+  var raw = location.hash.slice(1);
+  var path = '';
+  try { path = decodeURIComponent(raw); } catch (e) { path = raw; }
+  var vault = new URLSearchParams(location.search).get('vault') || 'vault';
+  var link = document.getElementById('open');
+  if (!path) {
+    document.getElementById('msg').textContent = '開くファイルが指定されていません(URLの # の後ろにパスを付けます)。';
+    link.hidden = true;
+    return;
+  }
+  var uri = 'obsidian://open?vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(path);
+  document.getElementById('path').textContent = path;
+  link.href = uri;
+  location.href = uri;
+})();
+</script>
+</body>
+</html>

@@ -36,6 +36,20 @@
   document.getElementById('path').textContent = path;
   link.href = uri;
   location.href = uri;
+
+  // Obsidianに切り替わったら(タブが隠れる・ウィンドウが裏に回る)このタブを閉じる。
+  // 閉じられないブラウザでは、閉じてよいことを表示するだけ。
+  var done = false;
+  function closeSoon() {
+    if (done) return;
+    done = true;
+    setTimeout(function () {
+      window.close();
+      document.getElementById('msg').textContent = 'Obsidianで開きました。このタブは閉じて大丈夫です。';
+    }, 300);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) closeSoon(); });
+  window.addEventListener('blur', closeSoon);
 })();
 </script>
 </body>

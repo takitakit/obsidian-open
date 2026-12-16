@@ -17,7 +17,7 @@
 <p id="msg">Obsidianを開いています…</p>
 <p><a id="open" class="btn" href="#">Obsidianで開く</a></p>
 <p class="muted">ファイル: <code id="path"></code></p>
-<p class="muted">開かないときは上のボタンを押してください。このページはURLの「#」より後ろだけを使い、どこにも送りません。</p>
+<p class="muted">版 4。開かないときは上のボタンを押してください。このページはURLの「#」より後ろだけを使い、どこにも送りません。</p>
 <script>
 // 使い方: https://<this page>/#<VaultからのパスをURLエンコードしたもの>
 // Vaultの名前は ?vault=<名前> で変えられる(既定は vault)
@@ -43,9 +43,13 @@
   function closeSoon() {
     if (done) return;
     done = true;
+    var msg = document.getElementById('msg');
+    msg.textContent = 'このタブを閉じています…';
     setTimeout(function () {
       window.close();
-      document.getElementById('msg').textContent = 'Obsidianで開きました。このタブは閉じて大丈夫です。';
+      setTimeout(function () {
+        msg.textContent = 'Obsidianで開きました。このタブは閉じて大丈夫です(ブラウザが自動で閉じるのを許しませんでした)。';
+      }, 300);
     }, 300);
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) closeSoon(); });

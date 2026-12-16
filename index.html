@@ -50,6 +50,9 @@
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) closeSoon(); });
   window.addEventListener('blur', closeSoon);
+  // ほかのアプリから開いたときなど、このタブに一度もフォーカスが来ないと上の合図が来ない。
+  // そのときのために、少し待ってから閉じる(Chromeの確認は「常に許可」にしておく前提)
+  setTimeout(closeSoon, 2500);
 })();
 </script>
 </body>
